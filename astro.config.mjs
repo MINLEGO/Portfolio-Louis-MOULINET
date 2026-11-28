@@ -12,7 +12,10 @@ export default defineConfig({
   adapter: node({ mode: 'standalone' }),
   // Derrière le proxy de Coolify, Astro ne croit l'hôte et le protocole transmis (Host, X-Forwarded-*) que pour ces domaines.
   // Sans cela, l'URL de la requête devient http://localhost et Keystatic envoie ce redirect_uri à GitHub.
-  security: { allowedDomains: [{ hostname: 'louis-moulinet.fr', protocol: 'https' }] },
+  security: { allowedDomains: [
+    { hostname: 'louis-moulinet.fr', protocol: 'https' },
+    { hostname: 'www.louis-moulinet.fr', protocol: 'https' },
+  ] },
   // Admin sur /keystatic (ADR 0003) ; React ne sert qu'à lui, aucune page publique n'en envoie.
   integrations: [react(), keystatic()],
   // Le défaut ('jsx') supprime les retours à la ligne entre éléments en ligne, ce qui change le rendu.
