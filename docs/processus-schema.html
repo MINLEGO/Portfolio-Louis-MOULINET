@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Processus de veille</title>
+<style>
+  :root {
+    --primary: #006a2c;
+    --secondary: #4e5d6c;
+    --surface: #f1f3f1;
+    --chip: #d4e4f6;
+    --ink: #1a1c1c;
+    --muted: #5b5f5c;
+  }
+  body {
+    margin: 0;
+    padding: 2rem 1rem;
+    background: #fff;
+    color: var(--ink);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+  h1 { font-size: 1.5rem; margin: 0 0 1.25rem; }
+  svg { display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto; }
+
+  .num { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; font-weight: 500; fill: var(--primary); }
+  .title { font-size: 17px; font-weight: 700; fill: var(--ink); }
+  .desc { font-size: 13px; fill: var(--muted); }
+  .chip-text { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; fill: var(--secondary); }
+  .loop-label { font-size: 14px; font-style: italic; fill: var(--secondary); }
+
+  /* Flèches : piste discrète + lumière qui circule (même logique que le shine du titre) */
+  .track { fill: none; stroke: var(--secondary); stroke-width: 2; opacity: .25; }
+  .flow {
+    fill: none;
+    stroke: var(--secondary);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 30 70;
+    stroke-dashoffset: 100;
+    filter: url(#glow);
+    animation: flow 2.4s linear infinite;
+  }
+  @keyframes flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .flow { animation: none; opacity: 0; } }
+</style>
+</head>
+<body>
+
+<h1>Processus de veille</h1>
+
+<svg viewBox="0 0 1000 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+  <title id="t">Processus de veille en quatre étapes</title>
+  <desc id="d">Capturer, résumer et indexer, trier, expérimenter, avec une boucle de retour de l'expérimentation vers la capture.</desc>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4e5d6c"/>
+    </marker>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Flèches entre les étapes -->
+  <line class="track" x1="236" y1="120" x2="264" y2="120" marker-end="url(#arr)"/>
+  <line class="flow" pathLength="100" x1="236" y1="120" x2="264" y2="120"/>
+  <line class="track" x1="486" y1="120" x2="514" y2="120" marker-end="url(#arr)"/>
+  <line class="flow" pathLength="100" x1="486" y1="120" x2="514" y2="120"/>
+  <line class="track" x1="736" y1="120" x2="764" y2="120" marker-end="url(#arr)"/>
+  <line class="flow" pathLength="100" x1="736" y1="120" x2="764" y2="120"/>
+
+  <!-- Boucle de retour : expérimenter -> capturer -->
+  <path class="track" d="M875 262 L875 310 L125 310 L125 262" marker-end="url(#arr)"/>
+  <path class="flow" pathLength="100" d="M875 262 L875 310 L125 310 L125 262"/>
+  <text class="loop-label" x="500" y="344" text-anchor="middle">Les nouveautés retenues alimentent de nouvelles captures</text>
+
+  <!-- Étape 1 : sources suivies -->
+  <g>
+    <rect x="20" y="60" width="210" height="200" rx="16" fill="var(--surface)" stroke="#006a2c" stroke-width="1.5"/>
+    <text class="num" x="38" y="88">01</text>
+    <text class="title" x="38" y="118">Capturer</text>
+    <text class="desc" x="38" y="142">Depuis le navigateur,</text>
+    <text class="desc" x="38" y="160">avec VeilleFacile</text>
+    <g role="img" aria-label="YouTube">
+      <title>YouTube</title>
+      <circle cx="53" cy="215" r="15" fill="#fff" stroke="#d9dedb"/>
+      <image href="logos/youtube.png" x="43" y="205" width="20" height="20"/>
+    </g>
+    <g role="img" aria-label="Upcurrent">
+      <title>Upcurrent</title>
+      <circle cx="89" cy="215" r="15" fill="#fff" stroke="#d9dedb"/>
+      <image href="logos/upcurrent.svg" x="79" y="205" width="20" height="20"/>
+    </g>
+    <g role="img" aria-label="X (Twitter)">
+      <title>X (Twitter)</title>
+      <circle cx="125" cy="215" r="15" fill="#fff" stroke="#d9dedb"/>
+      <image href="logos/x.png" x="115" y="205" width="20" height="20"/>
+    </g>
+    <g role="img" aria-label="LinkedIn">
+      <title>LinkedIn</title>
+      <circle cx="161" cy="215" r="15" fill="#fff" stroke="#d9dedb"/>
+      <image href="logos/linkedin.png" x="151" y="205" width="20" height="20"/>
+    </g>
+  </g>
+
+  <!-- Étape 2 : résumer et indexer -->
+  <g>
+    <rect x="270" y="60" width="210" height="200" rx="16" fill="var(--surface)" stroke="#006a2c" stroke-width="1.5"/>
+    <text class="num" x="288" y="88">02</text>
+    <text class="title" x="288" y="118">Résumer et indexer</text>
+    <text class="desc" x="288" y="142">Résumé et mots-clés</text>
+    <text class="desc" x="288" y="160">générés par un LLM</text>
+    <rect x="288" y="200" width="44" height="24" rx="12" fill="var(--chip)"/>
+    <text class="chip-text" x="310" y="216" text-anchor="middle">LLM</text>
+    <rect x="338" y="200" width="84" height="24" rx="12" fill="var(--chip)"/>
+    <text class="chip-text" x="380" y="216" text-anchor="middle">Indexation</text>
+  </g>
+
+  <!-- Étape 3 : trier -->
+  <g>
+    <rect x="520" y="60" width="210" height="200" rx="16" fill="var(--surface)" stroke="#006a2c" stroke-width="1.5"/>
+    <text class="num" x="538" y="88">03</text>
+    <text class="title" x="538" y="118">Trier</text>
+    <text class="desc" x="538" y="142">Classement par mots-clés</text>
+    <text class="desc" x="538" y="160">et retrouver par recherche</text>
+    <rect x="538" y="200" width="80" height="24" rx="12" fill="var(--chip)"/>
+    <text class="chip-text" x="578" y="216" text-anchor="middle">Mots-clés</text>
+    <rect x="624" y="200" width="76" height="24" rx="12" fill="var(--chip)"/>
+    <text class="chip-text" x="662" y="216" text-anchor="middle">Recherche</text>
+  </g>
+
+  <!-- Étape 4 : expérimenter -->
+  <g>
+    <rect x="770" y="60" width="210" height="200" rx="16" fill="var(--surface)" stroke="#006a2c" stroke-width="1.5"/>
+    <text class="num" x="788" y="88">04</text>
+    <text class="title" x="788" y="118">Expérimenter</text>
+    <text class="desc" x="788" y="142">Tester les nouveautés</text>
+    <text class="desc" x="788" y="160">les plus prometteuses</text>
+    <g role="img" aria-label="Hugging Face">
+      <title>Hugging Face</title>
+      <circle cx="803" cy="215" r="15" fill="#fff" stroke="#d9dedb"/>
+      <image href="logos/huggingface.png" x="793" y="205" width="20" height="20"/>
+    </g>
+    <g role="img" aria-label="Artificial Analysis">
+      <title>Artificial Analysis</title>
+      <circle cx="839" cy="215" r="15" fill="#fff" stroke="#d9dedb"/>
+      <image href="logos/artificialanalysis.png" x="829" y="205" width="20" height="20"/>
+    </g>
+  </g>
+</svg>
+
+</body>
+</html>

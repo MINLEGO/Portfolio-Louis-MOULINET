@@ -34,17 +34,28 @@ function setup(sources: ReturnType<typeof source>[] = [], options: Partial<Param
     sources,
     down: false,
     calls: [] as { url: URL; authorization: string | null }[],
+    /** GET d'une Source (lecture de sa traduction), comptés à part des autres appels. */
+    details: [] as number[],
+    detailDown: false,
     other: (_url: URL): Response => new Response('', { status: 404 }),
   };
   const clock = { now: Date.parse('2026-03-01T12:00:00Z') };
   const fakeFetch: typeof fetch = async (input, init) => {
     const url = new URL(String(input));
+    const detail = url.origin === API && url.pathname.match(/^\/api\/sources\/(\d+)$/);
+    if (detail) {
+      const id = Number(detail[1]);
+      api.details.push(id);
+      if (api.down || api.detailDown) return new Response('panne', { status: 503 });
+      return Response.json(api.sources.find(s => s.id === id));
+    }
     api.calls.push({ url, authorization: new Headers(init?.headers).get('authorization') });
     if (url.origin !== API || url.pathname !== '/api/sources') return api.other(url);
     if (api.down) return new Response('panne', { status: 503 });
     const offset = Number(url.searchParams.get('offset') ?? 0);
     const limit = Number(url.searchParams.get('limit'));
-    return Response.json({ results: api.sources.slice(offset, offset + limit) });
+    // Comme la vraie API, la liste ne renvoie pas les traductions.
+    return Response.json({ results: api.sources.slice(offset, offset + limit).map(s => ({ ...s, translation: undefined })) });
   };
   const relay = createRelay({ fetch: fakeFetch, now: () => clock.now, env: ENV, cacheDir, ...options });
   const get = async (query: Record<string, string> = {}) => {
@@ -116,6 +127,40 @@ describe('Liste', () => {
       { experiments: [{ slug: 'un', source_url: 'http://github.com/a/b' }, { slug: 'deux', source_url: 'https://github.com/c/d/' }] },
     );
     expect((await get()).body.results.map((s: any) => s.exp)).toEqual(['un', 'deux']);
+  });
+});
+
+describe('Traduction', () => {
+  const english = "## What it is\nA tool.\n\n## Why it matters\nSpeed.\n\n## Who it's for\nYou.\n\n## Keywords\nx";
+  // Titres libres, comme ceux que produit le LLM ; la traduction n'a pas de section Keywords.
+  const french = "## C'est quoi\nUn outil.\n\n## Pourquoi cela compte\nLa vitesse.\n\n## Pour qui\nVous.";
+  const translated = source(1, { summary: english, translation: french });
+  const expected = "<h3>Ce que c'est</h3><p>Un outil.</p><h3>Pourquoi c'est important</h3><p>La vitesse.</p>";
+
+  test.each([[{}], [{ q: 'outil' }]] as Record<string, string>[][])('%o : résumé en français', async query => {
+    const [s] = (await setup([translated]).get(query)).body.results;
+    expect(s.excerpt).toBe('Un outil.');
+    expect(s.summary_html.replace(/\n/g, '')).toBe(expected);
+  });
+
+  test.each([
+    ['absente', source(1, { summary: english, translation: null }), false],
+    ['illisible', translated, true],
+  ])('%s : résumé d\'origine', async (_nom, src, detailDown) => {
+    const { api, get } = setup([src]);
+    api.detailDown = detailDown;
+    expect((await get()).body.results[0].excerpt).toBe('A tool.');
+  });
+
+  test('résumé sans sections : la traduction le remplace', async () => {
+    const { get } = setup([source(1, { summary: 'Plain.', translation: 'Simple.' })]);
+    expect((await get()).body.results[0].summary_html).toBe('<p>Simple.</p>');
+  });
+
+  test('aucune lecture pour une Source privée', async () => {
+    const { api, get } = setup([source(9, { keywords: ['privé'] }), source(1)]);
+    await get();
+    expect(api.details).toEqual([1]);
   });
 });
 
@@ -255,13 +300,14 @@ describe('Paramètres', () => {
 describe('Cache', () => {
   const MIN = 60_000;
 
-  test.each([[{}], [{ q: 'agents' }]] as Record<string, string>[][])('%o est gardé 10 minutes', async query => {
+  // Une recherche charge aussi la liste, pour les traductions.
+  test.each([[{}, 1], [{ q: 'agents' }, 2]] as [Record<string, string>, number][])('%o est gardé 10 minutes', async (query, count) => {
     const { api, clock, ids } = setup([source(1)]);
     expect(await ids(query)).toEqual([1]);
     api.sources = [source(2)];
     clock.now += 10 * MIN - 1000;
     expect(await ids(query)).toEqual([1]);
-    expect(api.calls).toHaveLength(1);
+    expect(api.calls).toHaveLength(count);
     clock.now += 2000;
     expect(await ids(query)).toEqual([2]);
   });

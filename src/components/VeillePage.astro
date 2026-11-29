@@ -73,29 +73,126 @@ const formats = [['', 'Tous'], ['Vidéo', 'Vidéo'], ['Code', 'Code'], ['Modèle
                 <div class="vs-method">
                     <div class="vs-method-block">
                         <h3>Sujet</h3>
-                        <p>L'IA générative et son usage pour améliorer la productivité. Le domaine change chaque semaine : je le suis pour toujours utiliser les outils les plus efficaces.</p>
+                        <p><strong>L'IA générative et ses applications locales.</strong> En pratique, je suis les avancées globales de l'Intelligence Artificielle dans les domaines qui impactent directement mes projets ou qui présentent des opportunités. De plus, je m'efforce aussi de suivre les nouveaux risques de cybersécurité causés par l'IA.</p>
                     </div>
                     <div class="vs-method-block">
                         <h3>Sources suivies</h3>
+                        <p>Ayant constaté le manque d'efficacité des outils de veille standards, j'ai pris le parti de suivre des canaux organiques qui me permettent de connaitre les nouveautés qui ne sont pas relayés par les médias traditionnels.</p>
                         <ul>
-                            <li>Blogs et annonces des labs (Anthropic, Google DeepMind…)</li>
                             <li>Chaînes YouTube de vulgarisation et d'actualité</li>
-                            <li>Dépôts GitHub et modèles Hugging Face en tendance</li>
-                            <li>Benchmarks (Artificial Analysis, ARC Prize)</li>
+                            <li>Actualités de <a class="vs-link" href="https://upcurrent.dev/" target="_blank" rel="noopener">Upcurrent</a>, un observateur des tendances technologiques</li>
+                            <li>Benchmarks (<a class="vs-link" href="https://artificial-analysis.com/" target="_blank" rel="noopener">Artificial Analysis</a>, ...)</li>
+                            <li>Autres réseaux sociaux (<a class="vs-link" href="https://x.com" target="_blank" rel="noopener">X (Twitter)</a>, <a class="vs-link" href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a> ...)</li>
                         </ul>
                     </div>
                     <div class="vs-method-block">
-                        <h3>Outil</h3>
-                        <p><a class="vs-link" href="https://github.com/MINLEGO/VeilleFacile" target="_blank" rel="noopener">VeilleFacile</a>, mon propre outil : il capture une page, la résume avec un LLM, en extrait des mots-clés et permet une recherche sémantique. C'est lui qui alimente cette page.</p>
+                        <h3>Outils</h3>
+                        <ul>
+                            <li><a class="vs-link" href="https://github.com/MINLEGO/VeilleFacile" target="_blank" rel="noopener">VeilleFacile</a>, mon propre outil open source : il capture une page, la résume automatiquement, en extrait des mots-clés et permet une recherche sémantique. Cette page est alimentée grâce à une requête API vers cet outil.</li>
+                            <li><a class="vs-link" href="https://upcurrent.dev/" target="_blank" rel="noopener">Upcurrent</a>, Un site qui récupère en direct les statistiques de diverse plateformes comme github, huggingface ou Y combinator. Ainsi, il permet de suivre en direct les nouveautés impactantes qui ne seraient pas relayées ailleurs.</li>
+                            <li><p class="vs-link" style="text-decoration-line: line-through">Newsletter agentique</p> Une newsletter bi-hebdomadaire a partir de recherches automatisées par l'IA. Les autres outils étant plus efficaces, je n'utilise plus cette méthode.</li>
+                        </ul>
                     </div>
-                    <div class="vs-method-block">
+                    <div class="vs-method-block vs-proc-block">
                         <h3>Processus</h3>
-                        <ol class="vs-steps">
-                            <li><strong>Capturer</strong> la Source depuis le navigateur</li>
-                            <li><strong>Résumer</strong> et indexer automatiquement</li>
-                            <li><strong>Trier</strong> par mots-clés, retrouver par recherche</li>
-                            <li><strong>Expérimenter</strong> les nouveautés les plus prometteuses</li>
-                        </ol>
+                        <svg class="vs-proc" viewBox="30 60 540 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="vs-proc-t vs-proc-d">
+                            <title id="vs-proc-t">Processus de veille en quatre étapes</title>
+                            <desc id="vs-proc-d">Capturer, résumer et indexer, trier, expérimenter, en cycle : les nouveautés retenues alimentent de nouvelles captures.</desc>
+
+                            <defs>
+                                <marker id="vs-proc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path class="vs-proc-head" d="M0,0 L10,5 L0,10 z"/>
+                                </marker>
+                                <filter id="vs-proc-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="600">
+                                    <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                                </filter>
+                            </defs>
+
+                            <!-- Flèches : 1 -> 2 -> 3 -> 4 -> 1 (cycle), collées aux cartes -->
+                            <line class="vs-proc-track" x1="260" y1="175" x2="340" y2="175" marker-end="url(#vs-proc-arr)"/>
+                            <line class="vs-proc-flow" pathLength="100" x1="260" y1="175" x2="340" y2="175"/>
+                            <line class="vs-proc-track" x1="455" y1="290" x2="455" y2="370" marker-end="url(#vs-proc-arr)"/>
+                            <line class="vs-proc-flow" pathLength="100" x1="455" y1="290" x2="455" y2="370"/>
+                            <line class="vs-proc-track" x1="340" y1="485" x2="260" y2="485" marker-end="url(#vs-proc-arr)"/>
+                            <line class="vs-proc-flow" pathLength="100" x1="340" y1="485" x2="260" y2="485"/>
+                            <line class="vs-proc-track" x1="145" y1="370" x2="145" y2="290" marker-end="url(#vs-proc-arr)"/>
+                            <line class="vs-proc-flow" pathLength="100" x1="145" y1="370" x2="145" y2="290"/>
+
+                            <!-- Étape 1 : sources suivies -->
+                            <g>
+                                <rect class="vs-proc-card" x="30" y="60" width="230" height="230" rx="18"/>
+                                <text class="vs-proc-num" x="50" y="94">01</text>
+                                <text class="vs-proc-title" x="50" y="128">Capturer</text>
+                                <text class="vs-proc-desc" x="50" y="156">Depuis le navigateur,</text>
+                                <text class="vs-proc-desc" x="50" y="176">avec VeilleFacile</text>
+                                <g role="img" aria-label="YouTube">
+                                    <title>YouTube</title>
+                                    <circle class="vs-proc-logo-bg" cx="66" cy="226" r="16"/>
+                                    <image href="/logos/youtube.png" x="54" y="214" width="24" height="24"/>
+                                </g>
+                                <g role="img" aria-label="Upcurrent">
+                                    <title>Upcurrent</title>
+                                    <circle class="vs-proc-logo-bg" cx="106" cy="226" r="16"/>
+                                    <image href="/logos/upcurrent.svg" x="94" y="214" width="24" height="24"/>
+                                </g>
+                                <g role="img" aria-label="X (Twitter)">
+                                    <title>X (Twitter)</title>
+                                    <circle class="vs-proc-logo-bg" cx="146" cy="226" r="16"/>
+                                    <image href="/logos/x.png" x="134" y="214" width="24" height="24"/>
+                                </g>
+                                <g role="img" aria-label="LinkedIn">
+                                    <title>LinkedIn</title>
+                                    <circle class="vs-proc-logo-bg" cx="186" cy="226" r="16"/>
+                                    <image href="/logos/linkedin.png" x="174" y="214" width="24" height="24"/>
+                                </g>
+                            </g>
+
+                            <!-- Étape 2 : résumer et indexer -->
+                            <g>
+                                <rect class="vs-proc-card" x="340" y="60" width="230" height="230" rx="18"/>
+                                <text class="vs-proc-num" x="360" y="94">02</text>
+                                <text class="vs-proc-title" x="360" y="128">Résumer et indexer</text>
+                                <text class="vs-proc-desc" x="360" y="156">Résumé et mots-clés</text>
+                                <text class="vs-proc-desc" x="360" y="176">générés par un LLM</text>
+                                <rect class="vs-proc-chip" x="360" y="206" width="50" height="28" rx="14"/>
+                                <text class="vs-proc-chip-text" x="385" y="225" text-anchor="middle">LLM</text>
+                                <rect class="vs-proc-chip" x="418" y="206" width="100" height="28" rx="14"/>
+                                <text class="vs-proc-chip-text" x="468" y="225" text-anchor="middle">Indexation</text>
+                            </g>
+
+                            <!-- Étape 3 : trier -->
+                            <g>
+                                <rect class="vs-proc-card" x="340" y="370" width="230" height="230" rx="18"/>
+                                <text class="vs-proc-num" x="360" y="404">03</text>
+                                <text class="vs-proc-title" x="360" y="438">Trier</text>
+                                <text class="vs-proc-desc" x="360" y="466">Tri par mots-clés</text>
+                                <text class="vs-proc-desc" x="360" y="486">et recherche rapide</text>
+                                <rect class="vs-proc-chip" x="360" y="516" width="92" height="28" rx="14"/>
+                                <text class="vs-proc-chip-text" x="406" y="535" text-anchor="middle">Mots-clés</text>
+                                <rect class="vs-proc-chip" x="462" y="516" width="92" height="28" rx="14"/>
+                                <text class="vs-proc-chip-text" x="508" y="535" text-anchor="middle">Recherche</text>
+                            </g>
+
+                            <!-- Étape 4 : expérimenter -->
+                            <g>
+                                <rect class="vs-proc-card" x="30" y="370" width="230" height="230" rx="18"/>
+                                <text class="vs-proc-num" x="50" y="404">04</text>
+                                <text class="vs-proc-title" x="50" y="438">Expérimenter</text>
+                                <text class="vs-proc-desc" x="50" y="466">Tester les nouveautés</text>
+                                <text class="vs-proc-desc" x="50" y="486">les plus prometteuses</text>
+                                <g role="img" aria-label="Hugging Face">
+                                    <title>Hugging Face</title>
+                                    <circle class="vs-proc-logo-bg" cx="66" cy="536" r="16"/>
+                                    <image href="/logos/huggingface.png" x="54" y="524" width="24" height="24"/>
+                                </g>
+                                <g role="img" aria-label="Artificial Analysis">
+                                    <title>Artificial Analysis</title>
+                                    <circle class="vs-proc-logo-bg" cx="106" cy="536" r="16"/>
+                                    <image href="/logos/artificialanalysis.png" x="94" y="524" width="24" height="24"/>
+                                </g>
+                            </g>
+                        </svg>
                     </div>
                 </div>
             </section>

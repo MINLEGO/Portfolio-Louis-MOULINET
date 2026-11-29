@@ -32,6 +32,8 @@ interface RawSource {
   origin_site: string;
   title: string;
   summary?: string | null;
+  /** Version française du résumé : présente seulement sur le GET d'une Source, pas dans les listes. */
+  translation?: string | null;
   keywords: string[];
   published_at?: string | null;
   created_at: string;
@@ -94,13 +96,16 @@ const renderSummary = (text: string) =>
     allowProtocolRelative: false,
   }).trim();
 
-function sections(summary: string): Map<string, string> {
+/** Sections affichées, avec le texte de la traduction quand elle existe. */
+function sections(summary: string, translation?: string | null): Map<string, string> {
+  const split = (text: string) => text.split(/^##\s+/m);
+  const french = split(translation ?? '');
   const out = new Map<string, string>();
-  for (const chunk of summary.split(/^##\s+/m)) {
-    const [head = '', ...body] = chunk.split('\n');
-    const title = SECTIONS[head.trim()];
-    if (title) out.set(title, body.join('\n').trim());
-  }
+  split(summary).forEach((chunk, i) => {
+    const title = SECTIONS[chunk.split('\n', 1)[0]!.trim()];
+    // Les titres traduits varient (générés par un LLM) : la correspondance se fait par position.
+    if (title) out.set(title, (french[i] ?? chunk).split('\n').slice(1).join('\n').trim());
+  });
   return out;
 }
 
@@ -116,7 +121,7 @@ const isPrivate = (s: RawSource) => s.keywords.some(k => k.normalize('NFC').trim
 /** Format API -> format d'affichage ; exclut les Sources privées avant tout cache et toute réponse. */
 const prepare = (raw: RawSource[]): Source[] =>
   raw.filter(s => !isPrivate(s)).map(s => {
-    const parts = sections(s.summary ?? '');
+    const parts = sections(s.summary ?? '', s.translation);
     const video = youtubeId(s.url);
     return {
       id: s.id,
@@ -130,7 +135,7 @@ const prepare = (raw: RawSource[]): Source[] =>
       keywords: s.keywords,
       excerpt: parts.get("Ce que c'est") ?? '',
       summary_html: renderSummary(
-        parts.size ? [...parts].map(([h, body]) => `### ${h}\n\n${body}`).join('\n\n') : (s.summary ?? ''),
+        parts.size ? [...parts].map(([h, body]) => `### ${h}\n\n${body}`).join('\n\n') : (s.translation || s.summary || ''),
       ),
       thumb: video ? `https://i.ytimg.com/vi/${video}/hqdefault.jpg` : null,
     };
@@ -289,6 +294,26 @@ export function createRelay({
     return results;
   }
 
+  /** Ajoute les traductions, un GET par Source publique ; en cas d'échec, la Source reste en anglais. */
+  async function withTranslations(raw: RawSource[]): Promise<RawSource[]> {
+    const out: RawSource[] = [];
+    // shortcut: un appel par Source à chaque rafraîchissement, par lots de 10 ; au-delà de quelques centaines de Sources,
+    // faire renvoyer `translation` par la liste de VeilleFacile.
+    for (let i = 0; i < raw.length; i += 10) {
+      out.push(...await Promise.all(raw.slice(i, i + 10).map(async s => {
+        if (isPrivate(s)) return s;
+        try {
+          const { translation } = await api<RawSource>(`/api/sources/${s.id}`, {});
+          return { ...s, translation };
+        } catch (error) {
+          console.warn('Traduction non lue :', (error as Error).message);
+          return s;
+        }
+      })));
+    }
+    return out;
+  }
+
   /**
    * Toutes les Sources publiques, triées par date de parution puis de capture.
    * Données de secours si l'API n'est pas configurée ; lève si elle échoue sans cache.
@@ -302,7 +327,7 @@ export function createRelay({
           all.push(...page);
           if (page.length < 100) break;
         }
-        return prepare(all).sort(byDateDesc);
+        return prepare(await withTranslations(all)).sort(byDateDesc);
       }));
     } catch (error) {
       if (configured()) throw error;
@@ -312,8 +337,19 @@ export function createRelay({
   }
 
   /** Recherche hybride de l'API, ordre de pertinence conservé. */
-  const search = async (q: string) =>
-    withoutPrivate(await cached(`q:${q.toLowerCase()}`, TTL, async () => prepare(await fetchSources({ q, limit: '100' }))));
+  async function search(q: string): Promise<Entry<Source[]>> {
+    // La recherche ne renvoie pas les traductions : les résumés viennent de la liste, déjà traduite.
+    const listed = await allSources().then(set => set.data, () => []);
+    const known = new Map(listed.map(s => [s.id, s]));
+    const hits = await cached(`q:${q.toLowerCase()}`, TTL, async () => prepare(await fetchSources({ q, limit: '100' })));
+    return withoutPrivate({
+      ...hits,
+      data: hits.data.map(s => {
+        const full = known.get(s.id);
+        return full ? { ...s, excerpt: full.excerpt, summary_html: full.summary_html } : s;
+      }),
+    });
+  }
 
   const isRepo = (s: Source) => s.site === 'github.com' || s.site === 'huggingface.co';
 

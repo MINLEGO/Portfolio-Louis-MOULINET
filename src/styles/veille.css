@@ -5,13 +5,25 @@
 .vs-link { color: var(--primary); font-weight: 600; text-decoration: underline; }
 
 /* Domaine & méthode */
-.vs-method { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; padding: 0 1rem; }
+.vs-method { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 1rem; padding: 0 1rem; }
 .vs-method-block { background: var(--surface-container-low); border-radius: 1rem; padding: 1.25rem; line-height: 1.6; color: var(--on-surface-variant); }
 .vs-method-block h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--on-background); margin-bottom: .5rem; }
 .vs-method-block ul { list-style: disc; padding-left: 1.1rem; }
-.vs-steps { list-style: none; counter-reset: step; padding: 0; }
-.vs-steps li { counter-increment: step; margin-bottom: .4rem; }
-.vs-steps li::before { content: counter(step, decimal-leading-zero); font-family: 'JetBrains Mono', monospace; color: var(--primary); font-weight: 500; margin-right: .5rem; }
+/* Schéma du processus (SVG inline dans VeillePage) */
+.vs-proc { display: block; width: 100%; max-width: 400px; aspect-ratio: 1 / 1; height: auto; margin: 0 auto; }
+.vs-proc-card { fill: var(--surface-container-lowest); stroke: var(--primary); stroke-width: 1.5; }
+.vs-proc-num { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 500; fill: var(--primary); }
+.vs-proc-title { font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 700; fill: var(--on-background); }
+.vs-proc-desc { font-size: 15px; fill: var(--on-surface-variant); }
+.vs-proc-chip { fill: var(--secondary-container); }
+.vs-proc-chip-text { font-family: 'JetBrains Mono', monospace; font-size: 13px; fill: var(--secondary); }
+.vs-proc-logo-bg { fill: #fff; stroke: rgba(0, 0, 0, .08); }
+.vs-proc-loop { font-size: 15px; font-style: italic; fill: var(--secondary); }
+.vs-proc-head { fill: var(--secondary); }
+.vs-proc-track { fill: none; stroke: var(--secondary); stroke-width: 2; opacity: .25; }
+.vs-proc-flow { fill: none; stroke: var(--secondary); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 30 70; stroke-dashoffset: 100; filter: url(#vs-proc-glow); animation: vs-proc-flow 2.4s linear infinite; }
+@keyframes vs-proc-flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .vs-proc-flow { animation: none; opacity: 0; } }
 
 /* Filtres */
 .vs-filters { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; padding: 0 1rem 1rem; }
