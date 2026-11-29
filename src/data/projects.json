@@ -886,7 +886,8 @@
           {
             "discriminant": "texte",
             "value": {
-              "contenu": "Ce projet "
+              "titre": "Le Défi ",
+              "contenu": "Ce projet consistait a reprendre un site de critiques de restaurants, mettre en place une base de donnée, le sécuriser ainsi que de rajouter des features QOL et un système d'authentification."
             }
           },
           {
@@ -895,6 +896,23 @@
               "image": "./media/projects/12/detail/blocs/2/value/image.png",
               "alt": "An illustrative image of a graph",
               "texte": "Ce projet m'a permis de mieux comprendre le principe de l'architecture MVC"
+            }
+          },
+          {
+            "discriminant": "features",
+            "value": {
+              "cartes": [
+                {
+                  "titre": "Conclusion du projet",
+                  "description": "Durant ce projet, j’ai pu développer mes compétences de travail de groupe et au niveau du développement web avec PHP et MySQL. J’ai appris à mieux gérer mon temps et à communiquer efficacement avec mes coéquipiers. Ce projet m’a également permis de renforcer mes compétences techniques en créant un site web fonctionnel et en répondant aux besoins des utilisateurs. ",
+                  "style": "large"
+                },
+                {
+                  "titre": "Un versionnement strict",
+                  "description": "Ce projet a vu l'introduction d'un workflow plus professionel avec GitLab et l'utilisation d'issue, release, tags...",
+                  "style": "accent"
+                }
+              ]
             }
           }
         ]
