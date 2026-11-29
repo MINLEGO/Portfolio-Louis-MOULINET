@@ -859,7 +859,11 @@
       "id": 13,
       "brouillon": false,
       "category": "Projet_2",
-      "tags": [],
+      "tags": [
+        "PHP",
+        "MVC",
+        "MARIADB"
+      ],
       "detail": {
         "blocs": []
       }
