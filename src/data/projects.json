@@ -91,7 +91,7 @@
       "title": "Projet python",
       "id": 2,
       "brouillon": false,
-      "category": "Projet 1ere année",
+      "category": "Projet_1/Software",
       "tags": [
         "Python MariaDB"
       ],
@@ -171,7 +171,7 @@
       "title": "StageUp",
       "id": 3,
       "brouillon": false,
-      "category": "Projet 1ere année",
+      "category": "Projet_1/Web",
       "tags": [
         "html",
         "css",
@@ -302,7 +302,7 @@
       "title": "Projet Java",
       "id": 5,
       "brouillon": false,
-      "category": "Projet 1ere année",
+      "category": "Projt_1/Dev_Ops",
       "tags": [
         "Java",
         "Swing",
@@ -858,7 +858,7 @@
       "title": "R3st0.fr",
       "id": 13,
       "brouillon": false,
-      "category": "Projet 2eme année",
+      "category": "Projet_2",
       "tags": [],
       "detail": {
         "blocs": []
