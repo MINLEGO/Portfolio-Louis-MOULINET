@@ -891,14 +891,6 @@
             }
           },
           {
-            "discriminant": "note",
-            "value": {
-              "image": "./media/projects/12/detail/blocs/2/value/image.png",
-              "alt": "An illustrative image of a graph",
-              "texte": "Ce projet m'a permis de mieux comprendre le principe de l'architecture MVC"
-            }
-          },
-          {
             "discriminant": "features",
             "value": {
               "cartes": [
@@ -913,6 +905,14 @@
                   "style": "accent"
                 }
               ]
+            }
+          },
+          {
+            "discriminant": "note",
+            "value": {
+              "image": "./media/projects/12/detail/blocs/3/value/image.png",
+              "alt": "An illustrative image of a graph",
+              "texte": "Ce projet m'a permis de mieux comprendre le principe de l'architecture MVC"
             }
           }
         ]
