@@ -864,8 +864,40 @@
         "MVC",
         "MARIADB"
       ],
+      "description": "Un projet de site web pour une entreprise imaginaire qui permet de rechercher des restaurants selon des critères précis.",
+      "image": "./media/projects/12/image.jpg",
+      "image_alt": "Une image du site resto.fr sur un ordinateur portable",
       "detail": {
-        "blocs": []
+        "subtitle": "13 / BTS-SIO / Software",
+        "status": "in progress",
+        "stack": "PHP/MariaDB",
+        "year": "2026",
+        "blocs": [
+          {
+            "discriminant": "images",
+            "value": {
+              "images": [
+                "./media/projects/12/detail/blocs/0/value/images/0.jpg",
+                "./media/projects/12/detail/blocs/0/value/images/1.png"
+              ],
+              "alt": "Des captures d'écran d'un site web de restauration"
+            }
+          },
+          {
+            "discriminant": "texte",
+            "value": {
+              "contenu": "Ce projet "
+            }
+          },
+          {
+            "discriminant": "note",
+            "value": {
+              "image": "./media/projects/12/detail/blocs/2/value/image.png",
+              "alt": "An illustrative image of a graph",
+              "texte": "Ce projet m'a permis de mieux comprendre le principe de l'architecture MVC"
+            }
+          }
+        ]
       }
     }
   ]
