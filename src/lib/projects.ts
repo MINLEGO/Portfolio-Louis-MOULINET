@@ -51,9 +51,7 @@ for (const { slug, title } of projects) {
 /** Filtres de la liste : clé d'URL (`/projets#<clé>`) -> texte cherché dans la catégorie, sans casse. */
 export const filters = [
   { key: 'stage2026', category: 'Stage_2026', label: 'Stage 2026', style: 'color: #bb0012' },
-  { key: 'projet1', category: 'Projet_1', label: 'Projet 1ere annee'},
-  { key: 'projet2', category: 'Projet_2', label: 'Projet 2eme annee', style: 'color: #bb0012' },
-  { key: 'web', category: 'Web', label: 'Développement Web' },
-  { key: 'software', category: 'Software', label: 'Ingénierie Logicielle' },
-  { key: 'other', category: 'Other', label: 'Autres' },
+  { key: 'projet2', category: 'Projet_2', label: '2eme annee BTS', style: 'color: #bb0012' },
+  { key: 'projet1', category: 'Projet_1', label: '1ere annee BTS'},
+  { key: 'perso', category: 'personnel', label: 'Réalisation personnelles' }
 ];

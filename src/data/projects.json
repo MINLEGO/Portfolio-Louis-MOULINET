@@ -4,7 +4,7 @@
       "title": "MarketSpider",
       "id": 1,
       "brouillon": false,
-      "category": "Dev_Ops",
+      "category": "personnel",
       "tags": [
         "Docker",
         "Python",
@@ -217,7 +217,7 @@
       "title": "ToliV",
       "id": 4,
       "brouillon": false,
-      "category": "software",
+      "category": "personnel",
       "tags": [
         "python",
         "cv2",
@@ -302,7 +302,7 @@
       "title": "Projet Java",
       "id": 5,
       "brouillon": false,
-      "category": "Projt_1/Dev_Ops",
+      "category": "Projet_1",
       "tags": [
         "Java",
         "Swing",
@@ -378,7 +378,7 @@
       "title": "Dataset artificiel",
       "id": 6,
       "brouillon": false,
-      "category": "software",
+      "category": "personnel",
       "tags": [
         "python",
         "blender"
@@ -456,7 +456,7 @@
       "title": "Portfolio",
       "id": 7,
       "brouillon": false,
-      "category": "web",
+      "category": "personnel",
       "tags": [
         "html",
         "css",
