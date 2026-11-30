@@ -1,0 +1,238 @@
+{
+  "competences": [
+    {
+      "id": "patrimoine",
+      "titre": "Gérer le patrimoine informatique",
+      "items": [
+        "Recenser et identifier les ressources numériques",
+        "Exploiter des référentiels, normes et standards adoptés par le prestataire informatique",
+        "Mettre en place et vérifier les niveaux d’habilitation associés à un service",
+        "Vérifier les conditions de la continuité d’un service informatique",
+        "Gérer des sauvegardes",
+        "Vérifier le respect des règles d’utilisation des ressources numériques"
+      ]
+    },
+    {
+      "id": "incidents",
+      "titre": "Répondre aux incidents et aux demandes d’assistance et d’évolution",
+      "items": [
+        "Collecter, suivre et orienter des demandes",
+        "Traiter des demandes concernant les services réseau et système, applicatifs",
+        "Traiter des demandes concernant les applications"
+      ]
+    },
+    {
+      "id": "presence-en-ligne",
+      "titre": "Développer la présence en ligne de l’organisation",
+      "items": [
+        "Participer à la valorisation de l’image de l’organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques",
+        "Référencer les services en ligne de l’organisation et mesurer leur visibilité",
+        "Participer à l’évolution d’un site Web exploitant les données de l’organisation"
+      ]
+    },
+    {
+      "id": "mode-projet",
+      "titre": "Travailler en mode projet",
+      "items": [
+        "Analyser les objectifs et les modalités d’organisation d’un projet",
+        "Planifier les activités",
+        "Évaluer les indicateurs de suivi d’un projet et analyser les écarts"
+      ]
+    },
+    {
+      "id": "service",
+      "titre": "Mettre à disposition des utilisateurs un service informatique",
+      "items": [
+        "Réaliser les tests d’intégration et d’acceptation d’un service",
+        "Déployer un service",
+        "Accompagner les utilisateurs dans la mise en place d’un service"
+      ]
+    },
+    {
+      "id": "developpement-pro",
+      "titre": "Organiser son développement professionnel",
+      "items": [
+        "Mettre en place son environnement d’apprentissage personnel",
+        "Mettre en œuvre des outils et stratégies de veille informationnelle",
+        "Gérer son identité professionnelle",
+        "Développer son projet professionnel"
+      ]
+    }
+  ],
+  "realisations": [
+    {
+      "id": "projet-python",
+      "titre": "Projet Python",
+      "periode": "05/01/2026 – 08/01/2026",
+      "contexte": "formation",
+      "page": 2,
+      "competences": {
+        "patrimoine": [0, 1, 2, 5],
+        "mode-projet": [0, 1],
+        "service": [0, 1, 2],
+        "developpement-pro": [0, 1]
+      }
+    },
+    {
+      "id": "portfolio",
+      "titre": "Portfolio",
+      "periode": "10/04/2026 – 16/04/2026",
+      "contexte": "formation",
+      "page": 7,
+      "competences": {
+        "patrimoine": [0, 1, 4],
+        "presence-en-ligne": [1, 2],
+        "mode-projet": [0, 1],
+        "service": [0, 1],
+        "developpement-pro": [0, 2, 3]
+      }
+    },
+    {
+      "id": "stageup",
+      "titre": "StageUp",
+      "periode": "12/01/2026 – 05/03/2026",
+      "contexte": "formation",
+      "page": 3,
+      "competences": {
+        "patrimoine": [0, 1],
+        "incidents": [2],
+        "presence-en-ligne": [2],
+        "mode-projet": [0, 1, 2],
+        "service": [1],
+        "developpement-pro": [0, 1]
+      }
+    },
+    {
+      "id": "projet-java",
+      "titre": "Projet Java",
+      "periode": "06/04/2026 – 10/04/2026",
+      "contexte": "formation",
+      "page": 5,
+      "competences": {
+        "patrimoine": [0, 1, 2],
+        "incidents": [2],
+        "mode-projet": [0, 1],
+        "service": [0],
+        "developpement-pro": [0]
+      }
+    },
+    {
+      "id": "veille",
+      "titre": "Veille",
+      "periode": "Depuis le 06/04/2026",
+      "contexte": "formation",
+      "page": "/veille",
+      "competences": {
+        "patrimoine": [0, 2, 3, 4],
+        "presence-en-ligne": [1, 2],
+        "mode-projet": [0, 1, 2],
+        "service": [0, 1],
+        "developpement-pro": [0, 1, 2, 3]
+      }
+    },
+    {
+      "id": "r3st0",
+      "titre": "R3st0.fr (web)",
+      "periode": "06/04/2026 – 10/04/2026",
+      "contexte": "formation",
+      "page": 13,
+      "competences": {
+        "patrimoine": [0, 1, 2],
+        "incidents": [0, 2],
+        "presence-en-ligne": [2],
+        "mode-projet": [0, 1],
+        "service": [0, 1],
+        "developpement-pro": [0]
+      }
+    },
+    {
+      "id": "stage-accueil",
+      "court": "Stage : page d’accueil React",
+      "titre": "Développement et industrialisation de la page d'accueil de l'entreprise (refonte React, mise en responsive, composants d'animation réutilisables)",
+      "periode": "11/05/2026 – 19/06/2026",
+      "contexte": "stage",
+      "page": 8,
+      "competences": {
+        "patrimoine": [0, 1],
+        "presence-en-ligne": [2],
+        "mode-projet": [0, 1, 2],
+        "service": [0, 1]
+      }
+    },
+    {
+      "id": "stage-bento",
+      "court": "Stage : bibliothèque Bento",
+      "titre": "Conception d'une bibliothèque de grilles « Bento » réutilisables (composants React) pour les propositions commerciales",
+      "periode": "11/05/2026 – 19/06/2026",
+      "contexte": "stage",
+      "page": 9,
+      "competences": {
+        "patrimoine": [1],
+        "mode-projet": [0],
+        "service": [1]
+      }
+    },
+    {
+      "id": "stage-buffalo",
+      "court": "Stage : Buffalo Grill (RA)",
+      "titre": "Projet « Buffalo Grill » : prototype d'animation d'un coloriage en réalité augmentée (traitement d'image OpenCV, génération vidéo par IA)",
+      "periode": "11/05/2026 – 19/06/2026",
+      "contexte": "stage",
+      "page": 10,
+      "competences": {
+        "incidents": [2],
+        "mode-projet": [0, 1],
+        "service": [0, 1]
+      }
+    },
+    {
+      "id": "stage-3d",
+      "court": "Stage : modèles 3D par IA",
+      "titre": "Exploration de la génération de modèles 3D par intelligence artificielle (Trellis V2 via ComfyUI)",
+      "periode": "11/05/2026 – 19/06/2026",
+      "contexte": "stage",
+      "page": 11,
+      "competences": {
+        "mode-projet": [1],
+        "developpement-pro": [1]
+      }
+    },
+    {
+      "id": "stage-scraping",
+      "court": "Stage : pipeline immobilier",
+      "titre": "Pipeline de collecte et de catégorisation automatique d'annonces immobilières (scraping Leboncoin, base SQLite, catégorisation d'images par IA multimodale)",
+      "periode": "11/05/2026 – 19/06/2026",
+      "contexte": "stage",
+      "page": 12,
+      "competences": {
+        "patrimoine": [2],
+        "mode-projet": [0, 1],
+        "service": [1]
+      }
+    },
+    {
+      "id": "stage-missions",
+      "court": "Stage : missions transverses",
+      "titre": "Missions transverses : scraping du site du prospect Darty Cuisine et appui à la création de visuels par IA générative pour la marque Leclerc Textile",
+      "periode": "11/05/2026 – 19/06/2026",
+      "contexte": "stage",
+      "page": null,
+      "competences": {
+        "mode-projet": [2]
+      }
+    },
+    {
+      "id": "stage-bento-exemples",
+      "court": "Stage : exemples Bento",
+      "titre": "Créations de grilles Bento dans le but de créer des exemples à présenter aux entreprises",
+      "periode": "11/05/2026 – 19/06/2026",
+      "contexte": "stage",
+      "page": 9,
+      "competences": {
+        "patrimoine": [5],
+        "mode-projet": [1],
+        "service": [0]
+      }
+    }
+  ]
+}

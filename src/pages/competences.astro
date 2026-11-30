@@ -1,0 +1,115 @@
+---
+// Page non répertoriée (oral E4) : absente du menu et du sitemap, en noindex.
+// Données reprises du tableau de synthèse : `competences` associe à chaque compétence les rangs (à partir de 0) de ses `items`.
+import Layout from '../layouts/Layout.astro';
+import data from '../data/competences.json';
+import { projects } from '../lib/projects';
+
+const { competences } = data;
+const realisations = data.realisations.map((r) => {
+  const done = r.competences as Record<string, number[]>;
+  for (const [id, ranks] of Object.entries(done)) {
+    const comp = competences.find((c) => c.id === id);
+    if (!comp || ranks.some((rank) => !comp.items[rank])) throw new Error(`competences.json : « ${r.titre} » cite une compétence inconnue (${id}).`);
+  }
+  // Un projet repassé en brouillon perd son lien sans bloquer le build.
+  const slug = typeof r.page === 'number' ? projects.find((p) => p.id === r.page)?.slug : undefined;
+  const href = typeof r.page === 'string' ? r.page : slug && `/projets/${slug}`;
+  return { ...r, label: ('court' in r && r.court) || r.titre, done, href };
+});
+const contextes = [
+  { key: 'formation', label: 'En formation' },
+  { key: 'stage', label: 'En stage (1re année)' },
+];
+---
+
+<Layout
+    active="projets"
+    title="Compétences et réalisations | Louis MOULINET"
+    description="Correspondance entre les compétences du BTS SIO SLAM et les réalisations de Louis MOULINET."
+    ogImage="/media/og-image-projects.png"
+    noindex
+>
+    <main class="competences pt-32 pb-24 px-8 max-w-7xl">
+        <header>
+            <h1 class="font-headline font-bold text-6xl tracking-tighter leading-none mb-6">Compétences</h1>
+            <p class="text-on-surface-variant text-lg leading-relaxed font-medium">
+                BTS SIO option SLAM : les compétences et les réalisations qui les mettent en œuvre.
+            </p>
+            <nav class="chips" aria-label="Vues">
+                <a class="chip glass-btn" href="#par-competence">Par compétence</a>
+                <a class="chip glass-btn" href="#par-realisation">Par réalisation</a>
+            </nav>
+        </header>
+
+        <section id="par-competence">
+            <h2 class="font-headline font-bold text-3xl">Par compétence</h2>
+            <nav class="chips" aria-label="Compétences">
+                {competences.map((c) => <a class="chip glass-btn" href={`#c-${c.id}`}>{c.titre}</a>)}
+            </nav>
+            {competences.map((c) => (
+                <article id={`c-${c.id}`} class="fiche glass-surface small-glass">
+                    <h3 class="font-headline font-bold text-2xl">{c.titre}</h3>
+                    <ul>
+                        {c.items.map((item, rank) => {
+                            const linked = realisations.filter((r) => r.done[c.id]?.includes(rank));
+                            return (
+                                <li>
+                                    <p>{item}</p>
+                                    <div class="chips">
+                                        {linked.map((r) => <a class="chip glass-btn" href={`#r-${r.id}`}>{r.label}</a>)}
+                                        {linked.length === 0 && <span class="text-on-surface-variant">Aucune réalisation associée</span>}
+                                    </div>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </article>
+            ))}
+        </section>
+
+        <section id="par-realisation">
+            <h2 class="font-headline font-bold text-3xl">Par réalisation</h2>
+            {contextes.map(({ key, label }) => (
+                <Fragment>
+                    <h3 class="font-headline font-bold text-2xl">{label}</h3>
+                    {realisations.filter((r) => r.contexte === key).map((r) => (
+                        <article id={`r-${r.id}`} class="fiche glass-surface small-glass">
+                            <h4 class="font-headline font-bold text-xl">{r.titre}</h4>
+                            <p class="text-on-surface-variant">{r.periode}</p>
+                            {r.href && <p><a class="chip glass-btn" href={r.href}>{r.href === '/veille' ? 'Voir la veille' : 'Voir le projet'} →</a></p>}
+                            <ul>
+                                {competences.filter((c) => r.done[c.id]).map((c) => (
+                                    <li>
+                                        <a class="bloc" href={`#c-${c.id}`}>{c.titre}</a>
+                                        <ul class="details text-on-surface-variant">
+                                            {r.done[c.id].map((rank) => <li>{c.items[rank]}</li>)}
+                                        </ul>
+                                    </li>
+                                ))}
+                            </ul>
+                        </article>
+                    ))}
+                </Fragment>
+            ))}
+        </section>
+    </main>
+</Layout>
+
+<style>
+    .competences section { margin-top: 5rem; }
+    .competences h2, .competences h3 { margin-bottom: 1.5rem; }
+    .competences [id] { scroll-margin-top: 7rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.75rem 0 1.5rem; }
+    .chip { padding: 0.4rem 1rem; border-radius: var(--radius-full); text-decoration: none; text-align: left; }
+    .fiche { padding: 1.75rem; border-radius: var(--radius-lg); margin-bottom: 2rem; }
+    /* Repère la fiche ouverte par un lien. */
+    .fiche:target { outline: 3px solid var(--primary); }
+    .fiche h4 { margin-bottom: 0.25rem; }
+    .fiche p { margin-bottom: 0.5rem; }
+    .fiche ul { list-style: none; }
+    .fiche li { margin-top: 1rem; font-weight: 600; }
+    .bloc { color: var(--primary); text-decoration: underline; }
+    .fiche .details { list-style: disc; padding-left: 1.5rem; }
+    .details li { margin-top: 0.25rem; font-weight: 500; }
+</style>

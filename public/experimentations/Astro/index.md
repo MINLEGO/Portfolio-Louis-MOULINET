@@ -2,7 +2,7 @@
 {
   "titre": "Utilisation d'Astro pour améliorer les performances du Portfolio",
   "date": "2026-11-28",
-  "brouillon": false,
+  "brouillon": true,
   "source_url": "https://astro.build/",
   "entete": 1,
   "demos": [

@@ -26,6 +26,8 @@ interface Props {
   jsonLd?: Record<string, unknown>;
   /** Filtre SVG de déformation du verre. Désactivé sur la Veille, qui ne l'a jamais eu. */
   glassFilter?: boolean;
+  /** Page non répertoriée : demande aux moteurs de recherche de ne pas l'indexer. */
+  noindex?: boolean;
 }
 
 const {
@@ -39,6 +41,7 @@ const {
   keywords,
   jsonLd,
   glassFilter = true,
+  noindex = false,
 } = Astro.props;
 
 // Sans slash final (au build le chemin est "/projets/"), sauf pour la racine.
@@ -54,6 +57,7 @@ const image = new URL(ogImage, Astro.site).href;
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     {keywords && <meta name="keywords" content={keywords} />}
     <link rel="canonical" href={canonical} />
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}

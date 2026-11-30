@@ -895,8 +895,13 @@
             "value": {
               "cartes": [
                 {
-                  "titre": "Conclusion du projet",
-                  "description": "Durant ce projet, j’ai pu développer mes compétences de travail de groupe et au niveau du développement web avec PHP et MySQL. J’ai appris à mieux gérer mon temps et à communiquer efficacement avec mes coéquipiers. Ce projet m’a également permis de renforcer mes compétences techniques en créant un site web fonctionnel et en répondant aux besoins des utilisateurs. ",
+                  "titre": "Fonctionnalités",
+                  "description": "- Accueil : un top 4 des restaurants, classés selon les critiques des utilisateurs\n- Recherche : par nom, par adresse, ou multicritère avec un code postal et des types de cuisine\n- Fiche restaurant : adresse, types de cuisine, photos, horaires (midi, soir, à emporter) et critiques\n- Interactions : connexion utilisateur, note de 1 à 5 étoiles et bouton « j’aime »\n- Pages annexes : liste des types de cuisine et CGU",
+                  "style": "large"
+                },
+                {
+                  "titre": "Côté technique",
+                  "description": " Le site est écrit en PHP et organisé selon deux modèles de conception : MVC pour la structure de l’application et DAO pour l’accès aux données.\n\n- Modèle : les classes métier représentent les données du site (restaurants, types de cuisine, critiques, utilisateurs)\n- Vue : les pages affichées à l’utilisateur, sans logique métier\n- Contrôleur : un contrôleur frontal unique reçoit chaque requête et choisit le traitement à exécuter selon le paramètre action de l’URL (?action=recherche, ?action=detail&idR=4…)\n- DAO : des classes d’accès aux données regroupent toutes les requêtes SQL, ce qui sépare la base de données du reste du code\n",
                   "style": "large"
                 },
                 {
@@ -912,7 +917,7 @@
             "value": {
               "image": "./media/projects/12/detail/blocs/3/value/image.png",
               "alt": "An illustrative image of a graph",
-              "texte": "Ce projet m'a permis de mieux comprendre le principe de l'architecture MVC"
+              "texte": "Durant ce projet, j’ai pu développer mes compétences de travail de groupe et au niveau du développement web avec PHP et MySQL. J’ai appris à mieux gérer mon temps et à communiquer efficacement avec mes coéquipiers. Ce projet m’a également permis de renforcer mes compétences techniques en créant un site web fonctionnel et en répondant aux besoins des utilisateurs. "
             }
           }
         ]
