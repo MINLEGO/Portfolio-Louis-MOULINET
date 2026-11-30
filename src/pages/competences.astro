@@ -36,80 +36,113 @@ const contextes = [
             <p class="text-on-surface-variant text-lg leading-relaxed font-medium">
                 BTS SIO option SLAM : les compétences et les réalisations qui les mettent en œuvre.
             </p>
-            <nav class="chips" aria-label="Vues">
+            <nav class="chips onglets" aria-label="Vues">
                 <a class="chip glass-btn" href="#par-competence">Par compétence</a>
                 <a class="chip glass-btn" href="#par-realisation">Par réalisation</a>
             </nav>
         </header>
 
         <section id="par-competence">
-            <h2 class="font-headline font-bold text-3xl">Par compétence</h2>
-            <nav class="chips" aria-label="Compétences">
-                {competences.map((c) => <a class="chip glass-btn" href={`#c-${c.id}`}>{c.titre}</a>)}
-            </nav>
-            {competences.map((c) => (
-                <article id={`c-${c.id}`} class="fiche glass-surface small-glass">
-                    <h3 class="font-headline font-bold text-2xl">{c.titre}</h3>
-                    <ul>
-                        {c.items.map((item, rank) => {
-                            const linked = realisations.filter((r) => r.done[c.id]?.includes(rank));
-                            return (
-                                <li>
-                                    <p>{item}</p>
-                                    <div class="chips">
-                                        {linked.map((r) => <a class="chip glass-btn" href={`#r-${r.id}`}>{r.label}</a>)}
-                                        {linked.length === 0 && <span class="text-on-surface-variant">Aucune réalisation associée</span>}
-                                    </div>
-                                </li>
-                            );
-                        })}
-                    </ul>
-                </article>
-            ))}
+            {competences.map((c) => {
+                const total = realisations.filter((r) => r.done[c.id]).length;
+                return (
+                    <details id={`c-${c.id}`} name="competence" class="fiche glass-surface small-glass">
+                        <summary>
+                            <h2 class="font-headline font-bold text-xl">{c.titre}</h2>
+                            <span class="meta text-on-surface-variant">{total} réalisation{total > 1 && 's'}</span>
+                        </summary>
+                        <ul>
+                            {c.items.map((item, rank) => {
+                                const linked = realisations.filter((r) => r.done[c.id]?.includes(rank));
+                                return (
+                                    <li>
+                                        <p>{item}</p>
+                                        <div class="chips">
+                                            {linked.map((r) => <a class="chip glass-btn" href={`#r-${r.id}`}>{r.label}</a>)}
+                                            {linked.length === 0 && <span class="meta text-on-surface-variant">Aucune réalisation associée</span>}
+                                        </div>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </details>
+                );
+            })}
         </section>
 
         <section id="par-realisation">
-            <h2 class="font-headline font-bold text-3xl">Par réalisation</h2>
             {contextes.map(({ key, label }) => (
                 <Fragment>
-                    <h3 class="font-headline font-bold text-2xl">{label}</h3>
+                    <h2 class="groupe font-headline font-bold text-2xl">{label}</h2>
                     {realisations.filter((r) => r.contexte === key).map((r) => (
-                        <article id={`r-${r.id}`} class="fiche glass-surface small-glass">
-                            <h4 class="font-headline font-bold text-xl">{r.titre}</h4>
-                            <p class="text-on-surface-variant">{r.periode}</p>
+                        <details id={`r-${r.id}`} name="realisation" class="fiche glass-surface small-glass">
+                            <summary>
+                                <h3 class="font-headline font-bold text-xl">{r.label}</h3>
+                                <span class="meta text-on-surface-variant">{r.periode}</span>
+                            </summary>
+                            {r.label !== r.titre && <p class="intitule">{r.titre}</p>}
                             {r.href && <p><a class="chip glass-btn" href={r.href}>{r.href === '/veille' ? 'Voir la veille' : 'Voir le projet'} →</a></p>}
                             <ul>
                                 {competences.filter((c) => r.done[c.id]).map((c) => (
                                     <li>
                                         <a class="bloc" href={`#c-${c.id}`}>{c.titre}</a>
-                                        <ul class="details text-on-surface-variant">
+                                        <ul class="sous text-on-surface-variant">
                                             {r.done[c.id].map((rank) => <li>{c.items[rank]}</li>)}
                                         </ul>
                                     </li>
                                 ))}
                             </ul>
-                        </article>
+                        </details>
                     ))}
                 </Fragment>
             ))}
         </section>
     </main>
+    <script>
+        // Une seule vue à la fois ; un lien ouvre son menu déroulant. Sans JavaScript, les deux vues restent affichées.
+        const views = [...document.querySelectorAll<HTMLElement>('.competences section')];
+        const tabs = document.querySelectorAll<HTMLAnchorElement>('.onglets a');
+        const route = () => {
+            const target = document.getElementById(location.hash.slice(1));
+            const view = target?.closest('section') ?? views[0];
+            for (const v of views) v.hidden = v !== view;
+            for (const tab of tabs) tab.ariaCurrent = String(tab.hash === `#${view.id}`);
+            if (target instanceof HTMLDetailsElement) {
+                target.open = true;
+                target.scrollIntoView();
+            } else if (target) window.scrollTo(0, 0);
+        };
+        addEventListener('hashchange', route);
+        route();
+    </script>
 </Layout>
 
 <style>
-    .competences section { margin-top: 5rem; }
-    .competences h2, .competences h3 { margin-bottom: 1.5rem; }
+    .competences section { margin-top: 1.5rem; }
     .competences [id] { scroll-margin-top: 7rem; }
     .chips { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.75rem 0 1.5rem; }
     .chip { padding: 0.4rem 1rem; border-radius: var(--radius-full); text-decoration: none; text-align: left; }
-    .fiche { padding: 1.75rem; border-radius: var(--radius-lg); margin-bottom: 2rem; }
-    /* Repère la fiche ouverte par un lien. */
-    .fiche:target { outline: 3px solid var(--primary); }
-    .fiche h4 { margin-bottom: 0.25rem; }
+    .onglets { margin: 2rem 0 0; }
+    .onglets a { padding: 0.75rem 1.5rem; }
+    .onglets a[aria-current='true'] { background: var(--primary); color: var(--on-primary); }
+    .groupe { margin: 2rem 0 1rem; }
+    .fiche { border-radius: var(--radius-lg); margin-bottom: 1rem; }
+    /* Repère le menu ouvert. */
+    .fiche[open] { outline: 2px solid var(--primary); }
+    summary { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; align-items: center; padding: 1.25rem 1.75rem; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '▾'; grid-column: 2; grid-row: 1 / span 2; font-size: 1.5rem; color: var(--primary); transition: transform 0.2s; }
+    .fiche[open] > summary::after { transform: rotate(180deg); }
+    summary:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; border-radius: inherit; }
+    summary > * { grid-column: 1; }
+    .meta { font-size: 0.875rem; font-weight: 500; }
+    .fiche > :not(summary) { margin-inline: 1.75rem; }
+    .fiche > :last-child { padding-bottom: 1.5rem; }
     .fiche p { margin-bottom: 0.5rem; }
+    .intitule { font-weight: 600; }
     .fiche ul { list-style: none; }
     .fiche li { margin-top: 1rem; font-weight: 600; }
     .bloc { color: var(--primary); text-decoration: underline; }
-    .fiche .details { list-style: disc; padding-left: 1.5rem; }
-    .details li { margin-top: 0.25rem; font-weight: 500; }
+    .fiche .sous { list-style: disc; padding-left: 1.5rem; }
+    .sous li { margin-top: 0.25rem; font-weight: 500; }
 </style>
