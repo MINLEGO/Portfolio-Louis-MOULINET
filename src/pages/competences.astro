@@ -4,6 +4,7 @@
 import Layout from '../layouts/Layout.astro';
 import data from '../data/competences.json';
 import { projects } from '../lib/projects';
+import ProjectImage from '../components/ProjectImage.astro';
 
 const { competences } = data;
 const realisations = data.realisations.map((r) => {
@@ -21,6 +22,23 @@ const contextes = [
   { key: 'formation', label: 'En formation' },
   { key: 'stage', label: 'En stage (1re année)' },
 ];
+// Dates fictives en attendant les vraies : mois-jour par id de projet, l'année vient du début de `detail.year`.
+const jours: Record<number, string> = { 1: '04-12', 2: '01-15', 3: '01-25', 4: '01-29', 5: '04-06', 6: '03-03', 7: '04-10', 8: '04-18', 9: '05-05', 10: '05-11', 11: '06-08', 12: '06-25', 13: '09-28' };
+const frise = projects
+  .map((p) => {
+    const annee = p.detail.year.match(/\d{4}/)?.[0];
+    const jour = jours[p.id];
+    if (!annee || !jour) throw new Error(`competences.astro : « ${p.title} » n'a pas d'année ou de date fictive dans \`jours\`.`);
+    return { ...p, date: `${annee}-${jour}`, affichee: `${jour.slice(3)}/${jour.slice(0, 2)}/${annee}` };
+  })
+  .sort((a, b) => a.date.localeCompare(b.date));
+if (new Set(frise.map((p) => p.date)).size !== frise.length) throw new Error('competences.astro : deux projets ont la même date fictive.');
+// Les cinq stages ne font qu'une carte, qui renvoie vers Buffalo et reprend sa date et sa vignette.
+const buffalo = frise.find((p) => p.id === 10);
+if (!buffalo) throw new Error('competences.astro : le projet Buffalo (id 10) est introuvable.');
+const cartes = [...frise.filter((p) => !p.title.startsWith('Stage :')), { ...buffalo, title: 'Stage' }].sort((a, b) => a.date.localeCompare(b.date));
+// Serpentin : 3 cartes par rangée.
+const rangees = Array.from({ length: Math.ceil(cartes.length / 3) }, (_, i) => cartes.slice(i * 3, i * 3 + 3));
 ---
 
 <Layout
@@ -39,6 +57,7 @@ const contextes = [
             <nav class="chips onglets" aria-label="Vues">
                 <a class="chip glass-btn" href="#par-competence">Par compétence</a>
                 <a class="chip glass-btn" href="#par-realisation">Par réalisation</a>
+                <a class="chip glass-btn" href="#timeline">Timeline</a>
             </nav>
         </header>
 
@@ -97,6 +116,28 @@ const contextes = [
                 </Fragment>
             ))}
         </section>
+
+        <section id="timeline">
+            <div class="frise">
+                {rangees.map((rangee, i) => (
+                    <div class:list={['rangee', i % 2 === 1 && 'rangee--rtl', i === rangees.length - 1 && 'rangee--last']}>
+                        <ol>
+                            {rangee.map((p) => (
+                                <li>
+                                    <a class="carte" href={`/projets/${p.slug}`}>
+                                        {/* shortcut: vignettes au gabarit « card » de /projets, tailles surestimées pour 5 par rangée, à revoir si le poids des images gêne */}
+                                        <ProjectImage layout="card" src={p.image} alt={p.image_alt} />
+                                        <time datetime={p.date}>{p.affichee}</time>
+                                        <span class="titre">{p.title}</span>
+                                    </a>
+                                </li>
+                            ))}
+                        </ol>
+                        {i === rangees.length - 1 && <span class="pointe" aria-hidden="true" />}
+                    </div>
+                ))}
+            </div>
+        </section>
     </main>
     <script>
         // Une seule vue à la fois ; un lien ouvre son menu déroulant. Sans JavaScript, les deux vues restent affichées.
@@ -110,7 +151,8 @@ const contextes = [
             if (target instanceof HTMLDetailsElement) {
                 target.open = true;
                 target.scrollIntoView();
-            } else if (target) window.scrollTo(0, 0);
+            } else if (target?.id === 'timeline') target.scrollIntoView();
+            else if (target) window.scrollTo(0, 0);
         };
         addEventListener('hashchange', route);
         route();
@@ -145,4 +187,30 @@ const contextes = [
     .bloc { color: var(--primary); text-decoration: underline; }
     .fiche .sous { list-style: disc; padding-left: 1.5rem; }
     .sous li { margin-top: 0.25rem; font-weight: 500; }
+    /* Serpentin : chaque rangée a sa ligne en bas ; le demi-tour part du début de la rangée suivante. */
+    /* La frise tient dans la hauteur de l'écran : la taille des cartes en découle (cqh). */
+    .frise { container-type: size; height: calc(100svh - 2.5rem); }
+    .competences #timeline { scroll-margin-top: 0.5rem; }
+    .rangee { --gutter: 2.5rem; --pb: 0.75rem; --gap: 2.5rem; position: relative; padding: 0 var(--gutter) var(--pb); }
+    .rangee + .rangee { margin-top: var(--gap); }
+    .rangee::after { content: ''; position: absolute; left: var(--gutter); right: var(--gutter); bottom: var(--pb); height: 3px; background: var(--primary); }
+    .rangee--last::after { right: 0; }
+    .pointe { position: absolute; right: 0; bottom: calc(var(--pb) - 4.5px); width: 0; height: 0; border-block: 6px solid transparent; border-left: 12px solid var(--primary); }
+    .rangee + .rangee::before { content: ''; position: absolute; left: 0; top: calc(-1 * (var(--gap) + var(--pb) + 3px)); bottom: var(--pb); width: var(--gutter); border: 3px solid var(--primary); border-right: 0; border-radius: var(--gutter) 0 0 var(--gutter); }
+    .rangee + .rangee.rangee--rtl::before { left: auto; right: 0; border-left: 0; border-right: 3px solid var(--primary); border-radius: 0 var(--gutter) var(--gutter) 0; }
+    .rangee ol { display: flex; margin: 0; padding: 0; list-style: none; }
+    .rangee--rtl ol { flex-direction: row-reverse; }
+    .rangee li { position: relative; width: calc(100% / 3); padding: 0 0.5rem 1.25rem; font-size: clamp(0.9rem, 1.2cqi, 1.05rem); }
+    .rangee li::before { content: ''; position: absolute; left: 50%; bottom: 0; width: 2px; height: 20px; margin-left: -1px; background: var(--primary); }
+    .rangee li::after { content: ''; position: absolute; left: 50%; bottom: -4.5px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--primary); }
+    /* Hauteur d'une rangée = (hauteur - 2 écarts - 3 blocs de texte) / 3 ; la vignette 16/10 prend le reste. */
+    .carte { display: block; color: inherit; text-decoration: none; width: min(100%, calc((100cqh - 2 * var(--gap) - 18rem) / 3 * 1.6)); margin-inline: auto; }
+    .carte img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+    .carte time { display: block; margin-top: 0.5rem; font-weight: 600; }
+    .carte .titre { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 700; line-height: 1.25; }
+</style>
+
+<style is:global>
+    /* Sur cette page seulement, la barre de navigation défile avec le contenu. */
+    .nav-container.fixed { position: absolute; }
 </style>
