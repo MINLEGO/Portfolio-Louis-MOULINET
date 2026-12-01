@@ -67,10 +67,9 @@
       "contexte": "formation",
       "page": 2,
       "competences": {
-        "patrimoine": [0, 1, 2, 5],
+        "patrimoine": [0, 1, 2],
         "mode-projet": [0, 1],
-        "service": [0, 1, 2],
-        "developpement-pro": [0, 1]
+        "service": [0]
       }
     },
     {
@@ -80,7 +79,7 @@
       "contexte": "formation",
       "page": 7,
       "competences": {
-        "patrimoine": [0, 1, 4],
+        "patrimoine": [0, 4],
         "presence-en-ligne": [1, 2],
         "mode-projet": [0, 1],
         "service": [0, 1],
@@ -98,8 +97,7 @@
         "incidents": [2],
         "presence-en-ligne": [2],
         "mode-projet": [0, 1, 2],
-        "service": [1],
-        "developpement-pro": [0, 1]
+        "service": [1]
       }
     },
     {
@@ -112,8 +110,7 @@
         "patrimoine": [0, 1, 2],
         "incidents": [2],
         "mode-projet": [0, 1],
-        "service": [0],
-        "developpement-pro": [0]
+        "service": [0]
       }
     },
     {
@@ -141,8 +138,7 @@
         "incidents": [0, 2],
         "presence-en-ligne": [2],
         "mode-projet": [0, 1],
-        "service": [0, 1],
-        "developpement-pro": [0]
+        "service": [1]
       }
     },
     {
@@ -182,7 +178,7 @@
       "competences": {
         "incidents": [2],
         "mode-projet": [0, 1],
-        "service": [0, 1]
+        "service": [0, 1, 2]
       }
     },
     {
